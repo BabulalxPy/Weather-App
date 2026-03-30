@@ -6,8 +6,17 @@ export const weather_api = async (place) => {
 
     try {
         const response = await fetch(url);
+
+        if (!response.ok) {
+            return { success: false, type: "server_error" };
+        }
+
         const weatherData = await response.json();
 
+        if (!weatherData.currentConditions) {
+            return { success: false, type: "Invalid_city" };
+        }
+        
         const weatherObj = {
             address: weatherData.resolvedAddress,
             temp: weatherData.currentConditions.temp,
@@ -27,24 +36,29 @@ export const weather_api = async (place) => {
         //console.log(weatherObj);
 
         let nextdays = [];
-    
+
         for (let i = 1; i < 8; i++) {
-            const nextdaysObj = {
-                date: weatherData.days[i].datetime,
-                tempmax: weatherData.days[i].tempmax,
-                tempmin: weatherData.days[i].tempmin,
-                condition: weatherData.days[i].conditions,
-                desc: weatherData.days[i].description,
-                precipprob: weatherData.days[i].precipprob,
-            }
-            nextdays.push(nextdaysObj);
-            //console.log(nextdaysObj);
-        };
+            const day = weatherData.days[i];
+            if (!day) break;
 
-        return { weatherObj, nextdays };
+            nextdays.push({
+                date: day.datetime,
+                tempmax: day.tempmax,
+                tempmin: day.tempmin,
+                condition: day.conditions,
+                desc: day.description,
+                precipprob: day.precipprob,
+            });
+        }
 
-    } catch {
+        return {
+            success: true,
+            data: { weatherObj, nextdays }
+         };
+
+    } catch (error) {
         console.log("LOL DUD");
+        return { success: false, type: "network_error" };
     }
 };
 
