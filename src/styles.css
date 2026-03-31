@@ -1,3 +1,115 @@
 body {
-    background-color: skyblue;
+    background-image: url("imagesandgifs/weatherImage.jpg");
+    background-repeat: no-repeat; /* Prevents the image from repeating */
+    background-size: cover;      /* Scales the image to cover the entire element */
+    background-position: center; /* Centers the image within the element */
+    background-attachment: fixed; /* Fixes the image relative to the viewport (for parallax effect) */
+    background-color: #cccccc; 
+    background-blend-mode:soft-light;  /* Fallback color if the image cannot be loaded */
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    color: rgb(11, 50, 100);
 }
+.container {
+    border: 1px solid;
+    border-radius: 15px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    padding: 10px;
+}
+
+.searchbar {
+    border-top-left-radius: 15px;
+    border-bottom-left-radius: 15px;
+    border: 1px solid;
+    border-right: none;
+    background-color: transparent;
+    color: rgb(108, 4, 4);
+    padding: 4px;
+    font-size: larger;
+}
+.searchbar:hover {
+    background-color: rgb(204, 229, 250);
+    box-shadow: 0 8px 16px rgba(0, 0, 0, 0.2);
+}
+button {
+    border-top-right-radius: 15px;
+    border-bottom-right-radius: 15px;
+    border: 1px solid;
+    padding: 4px;
+    background-color: transparent;
+    color: black;
+    font-size: larger;
+}
+button:hover {
+    background-color: rgb(169, 205, 235);
+    box-shadow: 0 8px 16px rgba(0, 0, 0, 0.2);
+}
+.contentbox {
+    border: 1px solid;
+    margin-top: 10px;
+
+}
+.place_disp {
+    margin-top: 10px;
+    justify-self: center;
+    font-size: large;
+}
+.tempbox {
+    border-top: 1px solid;
+    border-bottom: 1px solid;
+    margin-top: 10px;
+    display: flex;
+    flex-direction: row;
+    justify-content: space-around;
+    font-size: large;
+}
+.temp_disp {
+    font-size: xxx-large;
+}
+.feelslike_disp {
+    display: flex;
+    align-items: center;
+}
+.condition_disp, .desc_disp {
+    display: flex;
+    justify-content: center;
+    margin: 10px;
+}
+.weatherbox {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    margin: 10px;
+}
+.precip_disp, .humidity_disp, .wind_disp, .visibility_disp, .dew_disp, .pressure_disp, .sunrise_disp, .sunset_disp {
+    border: 1px solid;
+    border-radius: 8px;
+    display: flex;
+    padding-left: 15px;
+    margin: 2px;
+}
+.forecastBox {
+    display: flex;
+    flex-direction: row;
+    border-top: 1px solid;
+
+}
+.dayCard {
+    border: 1px solid;
+
+    width: 150px;
+    display: flex;
+    flex-direction: column;
+    padding: 4px;
+}
+.date, .temp, .condition, .precip {
+    margin: 2px;
+}
+footer {
+    color: rgb(26, 69, 75);
+}
+

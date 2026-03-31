@@ -73,7 +73,7 @@ export const ui = (() => {
         precip_disp.textContent = "Precipitation: " + precip + " mm";
 
         const humidity_disp = document.createElement("div");
-        humidity_disp.classList.add("humdidity_disp");
+        humidity_disp.classList.add("humidity_disp");
         humidity_disp.textContent = "Humidity: " + humidity + " %";
 
         const wind_disp = document.createElement("div");
